@@ -1,0 +1,101 @@
+<div class="w-full min-w-0 max-w-6xl mx-auto px-6 py-8 sm:px-8 md:px-10 lg:px-12">
+    <div class="flex flex-col gap-6">
+        <div class="text-3xl font-semibold">Education</div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="flex flex-col gap-4">
+                <span class="text-lg font-medium">My Education</span>
+                @if (!userId) {
+                    <div class="text-secondary">Sign in to see your education.</div>
+                }
+                @if (userId && loadingMy) {
+                    <div class="flex justify-center p-6">
+                        <mat-spinner [diameter]="32" mode="indeterminate"></mat-spinner>
+                    </div>
+                }
+                @if (userId && !loadingMy) {
+                    <div class="flex flex-col gap-4">
+                        @for (record of myRecords; track record.id) {
+                            <div class="w-full bg-card rounded-2xl shadow p-6 flex flex-col gap-2">
+                                <div class="font-medium text-lg">{{ record.educationName }}{{ record.fieldOfStudy ? ', ' + record.fieldOfStudy : '' }}</div>
+                                <div class="text-secondary text-sm">{{ formatYears(record) }}</div>
+                                @if (record.description) {
+                                    <div class="text-secondary mt-1">{{ record.description }}</div>
+                                }
+                                <div class="flex gap-2 mt-2">
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        (click)="openEditRecord(record)"
+                                        aria-label="Edit"
+                                    >
+                                        <mat-icon [svgIcon]="'heroicons_outline:pencil-square'"></mat-icon>
+                                    </button>
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        (click)="removeRecord(record)"
+                                        [disabled]="removingRecordId === record.id"
+                                        aria-label="Remove"
+                                    >
+                                        @if (removingRecordId === record.id) {
+                                            <mat-spinner diameter="24"></mat-spinner>
+                                        } @else {
+                                            <mat-icon [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                                        }
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                        @if (!myRecords.length) {
+                            <div class="text-secondary">No education added yet.</div>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="flex flex-col gap-4">
+                <span class="text-lg font-medium">All places of education</span>
+                <div class="flex flex-wrap items-end gap-2">
+                    <mat-form-field class="flex-1 min-w-[160px]" subscriptSizing="dynamic">
+                        <mat-label>Search</mat-label>
+                        <input matInput [(ngModel)]="searchQuery" (ngModelChange)="onSearchInput()" placeholder="Search" />
+                    </mat-form-field>
+                    <button mat-raised-button color="primary" type="button" (click)="openCreateInstitution()" class="mb-1">
+                        Create place
+                    </button>
+                </div>
+                @if (loadingInstitutions) {
+                    <div class="flex justify-center p-6">
+                        <mat-spinner [diameter]="32" mode="indeterminate"></mat-spinner>
+                    </div>
+                }
+                @if (!loadingInstitutions) {
+                    <div class="flex flex-col gap-4">
+                        @for (inst of institutions; track inst.id) {
+                            <div class="w-full bg-card rounded-2xl shadow p-6 flex flex-col gap-2">
+                                <div class="font-medium text-lg">{{ inst.name }}</div>
+                                <div class="flex justify-end">
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        (click)="openAddRecord(inst)"
+                                        [disabled]="addingEducationId === inst.id"
+                                        aria-label="Add to my education"
+                                    >
+                                        @if (addingEducationId === inst.id) {
+                                            <mat-spinner diameter="24"></mat-spinner>
+                                        } @else {
+                                            <mat-icon>add</mat-icon>
+                                        }
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                        @if (!institutions.length) {
+                            <div class="text-secondary">No places found.</div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<h2 mat-dialog-title class="relative flex justify-center items-center p-4">
+    Edit about
+    <button
+        mat-icon-button
+        class="absolute right-2 top-2"
+        (click)="isLoading ? $event.stopPropagation() : onClose()"
+        aria-label="Close dialog"
+        [disabled]="isLoading"
+    >
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+<mat-dialog-content class="mat-typography">
+    <form [formGroup]="form" [class.pointer-events-none]="isLoading" [class.opacity-50]="isLoading">
+        <mat-form-field class="w-full">
+            <mat-label>About</mat-label>
+            <textarea matInput formControlName="about" placeholder="About" rows="6"></textarea>
+            <mat-hint align="end">{{ form.get('about')?.value?.length ?? 0 }}/5000</mat-hint>
+            <mat-error *ngIf="getError('about')">{{ getError('about') }}</mat-error>
+        </mat-form-field>
+        @if (serverError) {
+            <div class="text-warn text-sm mb-2">{{ serverError }}</div>
+        }
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close [disabled]="isLoading">
+        <mat-icon>cancel</mat-icon> Cancel
+    </button>
+    <button
+        mat-raised-button
+        color="primary"
+        (click)="onSubmit()"
+        [disabled]="isLoading || !form.valid"
+    >
+        <span *ngIf="!isLoading">Save</span>
+        <mat-spinner *ngIf="isLoading" diameter="24"></mat-spinner>
+    </button>
+</mat-dialog-actions>

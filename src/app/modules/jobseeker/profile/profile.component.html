@@ -1,0 +1,113 @@
+<div class="w-full min-w-0 max-w-6xl mx-auto px-6 py-8 sm:px-8 md:px-10 lg:px-12">
+    <div class="flex flex-col gap-8">
+        <div class="text-3xl font-semibold">Profile</div>
+
+        @if (loading) {
+            <div class="flex justify-center p-8">
+                <mat-progress-spinner [diameter]="40" [mode]="'indeterminate'"></mat-progress-spinner>
+            </div>
+        }
+        @if (!loading && profile) {
+        <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <span class="text-lg font-medium">General information</span>
+                <button mat-icon-button type="button" (click)="openEditGeneralInfo()">
+                    <mat-icon [svgIcon]="'heroicons_outline:pencil-square'"></mat-icon>
+                </button>
+            </div>
+            <div class="flex flex-col gap-1 text-secondary">
+                <div>{{ profile?.firstName }} {{ profile?.lastName }}</div>
+                <div>{{ profile?.email }}</div>
+                <div>{{ profile?.phone ?? '—' }}</div>
+            </div>
+        </div>
+
+        <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <span class="text-lg font-medium">About</span>
+                <button mat-icon-button type="button" (click)="openEditAbout()">
+                    <mat-icon [svgIcon]="'heroicons_outline:pencil-square'"></mat-icon>
+                </button>
+            </div>
+            <div class="text-secondary">{{ profile?.about ?? '—' }}</div>
+        </div>
+
+        <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <span class="text-lg font-medium">Applications</span>
+            </div>
+            <div class="flex flex-col gap-2">
+                @for (item of profile?.applicationCounts ?? []; track item.typeName) {
+                    <div class="flex justify-between text-secondary">
+                        <span>{{ item.typeName }}</span>
+                        <span>{{ item.count }}</span>
+                    </div>
+                }
+                @if (!profile?.applicationCounts?.length) {
+                    <div class="text-secondary">—</div>
+                }
+            </div>
+        </div>
+
+        <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <span class="text-lg font-medium">Work experience</span>
+                <button mat-icon-button type="button">
+                    <mat-icon [svgIcon]="'heroicons_outline:pencil-square'"></mat-icon>
+                </button>
+            </div>
+            <div class="flex flex-col gap-4">
+                @for (exp of profile?.workExperiences ?? []; track exp.companyName + exp.startDate) {
+                    <div class="border rounded-lg p-4 flex flex-col gap-1">
+                        <div class="font-medium">{{ exp.positionTitle }} at {{ exp.companyName }}</div>
+                        <div class="text-secondary text-sm">
+                            {{ exp.startDate }}{{ exp.endDate ? ' – ' + exp.endDate : (exp.isCurrent ? ' – present' : '') }}
+                        </div>
+                        @if (exp.description) {
+                            <div class="text-secondary mt-2">{{ exp.description }}</div>
+                        }
+                    </div>
+                }
+                @if (!profile?.workExperiences?.length) {
+                    <div class="text-secondary">—</div>
+                }
+            </div>
+        </div>
+
+        <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <span class="text-lg font-medium">Education</span>
+                <button mat-icon-button type="button">
+                    <mat-icon [svgIcon]="'heroicons_outline:pencil-square'"></mat-icon>
+                </button>
+            </div>
+            <div class="flex flex-col gap-4">
+                @for (edu of profile?.educations ?? []; track edu.educationName + edu.yearFrom) {
+                    <div class="border rounded-lg p-4 flex flex-col gap-1">
+                        <div class="font-medium">{{ edu.educationName }}{{ edu.fieldOfStudy ? ', ' + edu.fieldOfStudy : '' }}</div>
+                        <div class="text-secondary text-sm">
+                            {{ edu.yearFrom }}{{ edu.yearTo ? ' – ' + edu.yearTo : (edu.isCurrent ? ' – present' : '') }}
+                        </div>
+                        @if (edu.description) {
+                            <div class="text-secondary mt-2">{{ edu.description }}</div>
+                        }
+                    </div>
+                }
+                @if (!profile?.educations?.length) {
+                    <div class="text-secondary">—</div>
+                }
+            </div>
+        </div>
+
+        <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <span class="text-lg font-medium">Skills</span>
+                <button mat-icon-button type="button">
+                    <mat-icon [svgIcon]="'heroicons_outline:pencil-square'"></mat-icon>
+                </button>
+            </div>
+            <div class="text-secondary">Total: {{ profile?.skillsCount ?? 0 }}</div>
+        </div>
+        }
+    </div>
+</div>

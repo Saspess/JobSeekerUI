@@ -1,0 +1,101 @@
+<div class="flex flex-col gap-8">
+    <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+        <span class="text-lg font-medium">My Skills</span>
+        @if (loadingMy) {
+            <div class="flex justify-center p-4">
+                <mat-spinner [diameter]="32" mode="indeterminate"></mat-spinner>
+            </div>
+        }
+        @if (!loadingMy) {
+            <div class="flex flex-wrap gap-2">
+                @for (skill of mySkills; track skill.id) {
+                    <div
+                        class="inline-flex items-center gap-1 rounded-full border border-default bg-default/5 px-3 py-1.5 text-sm"
+                    >
+                        <span>{{ skill.name }}</span>
+                        <button
+                            mat-icon-button
+                            type="button"
+                            (click)="removeFromMySkills(skill)"
+                            [disabled]="removingSkillId === skill.id"
+                            aria-label="Remove skill"
+                            class="!w-8 !h-8 !min-h-0 !min-w-0"
+                        >
+                            @if (removingSkillId === skill.id) {
+                                <mat-spinner diameter="20"></mat-spinner>
+                            } @else {
+                                <mat-icon [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                            }
+                        </button>
+                    </div>
+                }
+                @if (!mySkills.length) {
+                    <span class="text-secondary">No skills added yet.</span>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+        <span class="text-lg font-medium">All Skills</span>
+        <div class="flex flex-wrap items-end gap-2">
+            <mat-form-field class="flex-1 min-w-[200px]" subscriptSizing="dynamic">
+                <mat-label>Search</mat-label>
+                <input matInput [(ngModel)]="searchQuery" (ngModelChange)="onSearchInput()" placeholder="Search skills" />
+            </mat-form-field>
+            <button mat-raised-button color="primary" type="button" (click)="openCreateSkill()" class="mb-1">
+                Create Skill
+            </button>
+        </div>
+        @if (loadingAll) {
+            <div class="flex justify-center p-4">
+                <mat-spinner [diameter]="32" mode="indeterminate"></mat-spinner>
+            </div>
+        }
+        @if (!loadingAll) {
+            <div class="flex flex-wrap gap-2">
+                @for (skill of allSkills; track skill.id) {
+                    <div
+                        class="inline-flex items-center gap-1 rounded-full border border-default bg-default/5 px-3 py-1.5 text-sm"
+                    >
+                        <span>{{ skill.name }}</span>
+                        @if (hasSkill(skill.id)) {
+                            <button
+                                mat-icon-button
+                                type="button"
+                                (click)="removeSkill(skill)"
+                                [disabled]="removingSkillId === skill.id"
+                                aria-label="Remove from my skills"
+                                class="!w-8 !h-8 !min-h-0 !min-w-0"
+                            >
+                                @if (removingSkillId === skill.id) {
+                                    <mat-spinner diameter="20"></mat-spinner>
+                                } @else {
+                                    <mat-icon [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                                }
+                            </button>
+                        } @else {
+                            <button
+                                mat-icon-button
+                                type="button"
+                                (click)="addSkill(skill)"
+                                [disabled]="addingSkillId === skill.id"
+                                aria-label="Add to my skills"
+                                class="!w-8 !h-8 !min-h-0 !min-w-0"
+                            >
+                                @if (addingSkillId === skill.id) {
+                                    <mat-spinner diameter="20"></mat-spinner>
+                                } @else {
+                                    <mat-icon>add</mat-icon>
+                                }
+                            </button>
+                        }
+                    </div>
+                }
+                @if (!allSkills.length) {
+                    <span class="text-secondary">No skills found.</span>
+                }
+            </div>
+        }
+    </div>
+</div>
