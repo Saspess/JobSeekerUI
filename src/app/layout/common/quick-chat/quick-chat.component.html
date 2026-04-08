@@ -9,12 +9,10 @@
             'translate-x-0': !opened,
         }"
     >
-        <!-- Header -->
         <div
             class="quick-chat-header flex flex-0 cursor-pointer items-center justify-start"
             (click)="toggle()"
         >
-            <!-- Toggle -->
             @if (!opened || (opened && !selectedChat)) {
                 <div class="flex flex-auto items-center justify-center">
                     <div class="flex w-16 flex-0 items-center justify-center">
@@ -36,7 +34,6 @@
                 </div>
             }
 
-            <!-- Contact info -->
             @if (opened && selectedChat) {
                 <div class="ml-3 flex flex-auto items-center">
                     <div
@@ -69,9 +66,7 @@
             }
         </div>
 
-        <!-- Content -->
         <div class="flex flex-auto overflow-hidden border-t">
-            <!-- Chat list -->
             <div
                 class="h-full w-16 flex-0 overflow-y-auto overscroll-y-contain sm:overflow-hidden sm:overscroll-auto"
                 fuseScrollbar
@@ -122,7 +117,6 @@
                 </div>
             </div>
 
-            <!-- Conversation -->
             <div
                 class="flex flex-auto flex-col overflow-hidden border-l bg-gray-50 dark:bg-transparent"
             >
@@ -138,7 +132,6 @@
                                 let first = $first;
                                 let last = $last
                             ) {
-                                <!-- Start of the day -->
                                 @if (
                                     first ||
                                     (chat.messages[i - 1].createdAt
@@ -175,7 +168,6 @@
                                                 message.isMine,
                                     }"
                                 >
-                                    <!-- Bubble -->
                                     <div
                                         class="relative max-w-3/4 rounded-lg px-3 py-2"
                                         [ngClass]="{
@@ -185,7 +177,6 @@
                                                 !message.isMine,
                                         }"
                                     >
-                                        <!-- Speech bubble tail -->
                                         @if (
                                             last ||
                                             chat.messages[i + 1].isMine !==
@@ -207,13 +198,13 @@
                                                 ></ng-container>
                                             </div>
                                         }
-                                        <!-- Message -->
+
                                         <div
                                             class="min-w-4 leading-5"
                                             [innerHTML]="message.value"
                                         ></div>
                                     </div>
-                                    <!-- Time -->
+
                                     @if (
                                         first ||
                                         last ||
@@ -240,7 +231,6 @@
                         </div>
                     </div>
 
-                    <!-- Message field -->
                     <div
                         class="flex items-end border-t bg-gray-50 p-4 dark:bg-transparent"
                     >
@@ -286,14 +276,25 @@
     </div>
 </div>
 
-<!-- Select chat or start new template -->
-
-<!-- Speech bubble tail SVG -->
-<!-- prettier-ignore -->
 <ng-template #speechBubbleExtension>
-    <svg width="100%" height="100%" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
-        <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-            <path d="M1.01522827,0.516204834 C-8.83532715,54.3062744 61.7609863,70.5215302 64.8009949,64.3061218 C68.8074951,54.8859711 30.1663208,52.9997559 37.5036011,0.516204834 L1.01522827,0.516204834 Z" fill="currentColor" fill-rule="nonzero"></path>
+    <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 66 66"
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <g
+            id="Page-1"
+            stroke="none"
+            stroke-width="1"
+            fill="none"
+            fill-rule="evenodd"
+        >
+            <path
+                d="M1.01522827,0.516204834 C-8.83532715,54.3062744 61.7609863,70.5215302 64.8009949,64.3061218 C68.8074951,54.8859711 30.1663208,52.9997559 37.5036011,0.516204834 L1.01522827,0.516204834 Z"
+                fill="currentColor"
+                fill-rule="nonzero"
+            ></path>
         </g>
     </svg>
 </ng-template>

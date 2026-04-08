@@ -1,9 +1,4 @@
-import {
-    Component,
-    OnInit,
-    ViewChild,
-    ViewEncapsulation,
-} from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import {
     FormsModule,
     NgForm,
@@ -23,7 +18,6 @@ import { fuseAnimations } from '@fuse/animations';
 import { FuseAlertComponent, FuseAlertType } from '@fuse/components/alert';
 import { AuthService } from 'app/core/auth/auth.service';
 import { RegisterRequestModel } from 'app/core/user/user.types';
-
 @Component({
     selector: 'auth-sign-up',
     templateUrl: './sign-up.component.html',
@@ -44,21 +38,22 @@ import { RegisterRequestModel } from 'app/core/user/user.types';
     ],
 })
 export class AuthSignUpComponent implements OnInit {
-    @ViewChild('signUpNgForm') signUpNgForm: NgForm;
-
-    alert: { type: FuseAlertType; message: string } = {
+    @ViewChild('signUpNgForm')
+    signUpNgForm: NgForm;
+    alert: {
+        type: FuseAlertType;
+        message: string;
+    } = {
         type: 'success',
         message: '',
     };
     signUpForm: UntypedFormGroup;
     showAlert: boolean = false;
-
     constructor(
         private _authService: AuthService,
         private _formBuilder: UntypedFormBuilder,
         private _router: Router
     ) {}
-
     ngOnInit(): void {
         this.signUpForm = this._formBuilder.group({
             firstName: ['', Validators.required],
@@ -70,15 +65,12 @@ export class AuthSignUpComponent implements OnInit {
             phone: [''],
         });
     }
-
     signUp(): void {
         if (this.signUpForm.invalid) {
             return;
         }
-
         this.signUpForm.disable();
         this.showAlert = false;
-
         const model: RegisterRequestModel = {
             email: this.signUpForm.get('email')?.value,
             password: this.signUpForm.get('password')?.value,
@@ -88,7 +80,6 @@ export class AuthSignUpComponent implements OnInit {
             lastName: this.signUpForm.get('lastName')?.value,
             phone: this.signUpForm.get('phone')?.value || undefined,
         };
-
         this._authService.signUp(model).subscribe({
             next: () => {
                 this._router.navigateByUrl('/sign-in');

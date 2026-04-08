@@ -10,4 +10,3 @@ export interface CreateCompanyRequest {
     description?: string | null;
     website?: string | null;
 }
-

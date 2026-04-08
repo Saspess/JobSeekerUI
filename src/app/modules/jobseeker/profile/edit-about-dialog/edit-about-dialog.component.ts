@@ -19,12 +19,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ValidationHelper } from 'app/core/helpers/validation.helper';
 import { JobSeekerProfileService } from '../jobseeker-profile.service';
 import { UpdateAbout } from '../jobseeker-profile.types';
-
 export interface EditAboutDialogData {
     userId: string;
     about: string | null;
 }
-
 @Component({
     selector: 'app-edit-about-dialog',
     standalone: true,
@@ -44,28 +42,31 @@ export class EditAboutDialogComponent implements OnInit {
     form: FormGroup;
     isLoading = false;
     serverError: string | null = null;
-
     constructor(
         private _fb: FormBuilder,
         private _profileService: JobSeekerProfileService,
         public dialogRef: MatDialogRef<EditAboutDialogComponent>,
-        @Inject(MAT_DIALOG_DATA) public data: EditAboutDialogData
+        @Inject(MAT_DIALOG_DATA)
+        public data: EditAboutDialogData
     ) {
         this.form = this._fb.group({
-            about: ['', [ValidationHelper.whitespaceValidator, Validators.maxLength(5000)]],
+            about: [
+                '',
+                [
+                    ValidationHelper.whitespaceValidator,
+                    Validators.maxLength(5000),
+                ],
+            ],
         });
     }
-
     ngOnInit(): void {
         this.form.patchValue({
             about: this.data.about ?? '',
         });
     }
-
     onClose(): void {
         this.dialogRef.close();
     }
-
     onSubmit(): void {
         this.serverError = null;
         if (this.form.invalid) {
@@ -85,11 +86,14 @@ export class EditAboutDialogComponent implements OnInit {
             },
             error: (err) => {
                 this.isLoading = false;
-                this.serverError = err.error?.detail ?? err.error?.message ?? err.message ?? 'Update failed.';
+                this.serverError =
+                    err.error?.detail ??
+                    err.error?.message ??
+                    err.message ??
+                    'Update failed.';
             },
         });
     }
-
     getError(field: string): string | null {
         const c = this.form.get(field);
         if (!c?.touched || !c.errors) {

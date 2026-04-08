@@ -16,9 +16,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { Skill } from '../jobseeker-profile.types';
 import { JobSeekerProfileService } from '../jobseeker-profile.service';
-
+import { Skill } from '../jobseeker-profile.types';
 @Component({
     selector: 'app-create-skill-dialog',
     standalone: true,
@@ -33,7 +32,10 @@ import { JobSeekerProfileService } from '../jobseeker-profile.service';
         MatProgressSpinnerModule,
     ],
     template: `
-        <h2 mat-dialog-title class="relative flex justify-center items-center p-4">
+        <h2
+            mat-dialog-title
+            class="relative flex items-center justify-center p-4"
+        >
             Create Skill
             <button
                 mat-icon-button
@@ -46,14 +48,24 @@ import { JobSeekerProfileService } from '../jobseeker-profile.service';
             </button>
         </h2>
         <mat-dialog-content class="mat-typography">
-            <form [formGroup]="form" [class.pointer-events-none]="isLoading" [class.opacity-50]="isLoading">
+            <form
+                [formGroup]="form"
+                [class.pointer-events-none]="isLoading"
+                [class.opacity-50]="isLoading"
+            >
                 <mat-form-field class="w-full">
                     <mat-label>Name</mat-label>
-                    <input matInput formControlName="name" placeholder="Skill name" />
-                    <mat-error *ngIf="getError('name')">{{ getError('name') }}</mat-error>
+                    <input
+                        matInput
+                        formControlName="name"
+                        placeholder="Skill name"
+                    />
+                    <mat-error *ngIf="getError('name')">{{
+                        getError('name')
+                    }}</mat-error>
                 </mat-form-field>
                 @if (serverError) {
-                    <div class="text-warn text-sm mb-2">{{ serverError }}</div>
+                    <div class="mb-2 text-sm text-warn">{{ serverError }}</div>
                 }
             </form>
         </mat-dialog-content>
@@ -77,22 +89,20 @@ export class CreateSkillDialogComponent {
     form: FormGroup;
     isLoading = false;
     serverError: string | null = null;
-
     constructor(
         private _fb: FormBuilder,
         private _profileService: JobSeekerProfileService,
         public dialogRef: MatDialogRef<CreateSkillDialogComponent>,
-        @Inject(MAT_DIALOG_DATA) public data: object
+        @Inject(MAT_DIALOG_DATA)
+        public data: object
     ) {
         this.form = this._fb.group({
             name: ['', [Validators.required, Validators.maxLength(100)]],
         });
     }
-
     onClose(): void {
         this.dialogRef.close();
     }
-
     onSubmit(): void {
         this.serverError = null;
         if (this.form.invalid) {
@@ -108,11 +118,14 @@ export class CreateSkillDialogComponent {
             },
             error: (err) => {
                 this.isLoading = false;
-                this.serverError = err.error?.detail ?? err.error?.message ?? err.message ?? 'Create failed.';
+                this.serverError =
+                    err.error?.detail ??
+                    err.error?.message ??
+                    err.message ??
+                    'Create failed.';
             },
         });
     }
-
     getError(field: string): string | null {
         const c = this.form.get(field);
         if (!c?.touched || !c.errors) {

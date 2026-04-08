@@ -12,7 +12,6 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { JobSeekerProfileService } from '../jobseeker-profile.service';
 import { Skill } from '../jobseeker-profile.types';
 import { CreateSkillDialogComponent } from './create-skill-dialog.component';
-
 @Component({
     selector: 'app-jobseeker-skills',
     standalone: true,
@@ -28,8 +27,8 @@ import { CreateSkillDialogComponent } from './create-skill-dialog.component';
     templateUrl: './skills.component.html',
 })
 export class SkillsComponent implements OnInit {
-    @Input() userId!: string;
-
+    @Input()
+    userId!: string;
     mySkills: Skill[] = [];
     allSkills: Skill[] = [];
     searchQuery = '';
@@ -38,27 +37,22 @@ export class SkillsComponent implements OnInit {
     addingSkillId: number | null = null;
     removingSkillId: number | null = null;
     private searchSubject = new Subject<string>();
-
     constructor(
         private _profileService: JobSeekerProfileService,
         private _dialog: MatDialog
     ) {}
-
     ngOnInit(): void {
         this.loadMySkills();
         this.loadAllSkills();
-        this.searchSubject.pipe(
-            debounceTime(300),
-            distinctUntilChanged()
-        ).subscribe((search) => {
-            this.loadAllSkills(search);
-        });
+        this.searchSubject
+            .pipe(debounceTime(300), distinctUntilChanged())
+            .subscribe((search) => {
+                this.loadAllSkills(search);
+            });
     }
-
     onSearchInput(): void {
         this.searchSubject.next(this.searchQuery);
     }
-
     loadMySkills(): void {
         if (!this.userId) {
             return;
@@ -74,7 +68,6 @@ export class SkillsComponent implements OnInit {
             },
         });
     }
-
     loadAllSkills(search?: string): void {
         this.loadingAll = true;
         this._profileService.getAllSkills(search).subscribe({
@@ -87,27 +80,28 @@ export class SkillsComponent implements OnInit {
             },
         });
     }
-
     hasSkill(skillId: number): boolean {
         return this.mySkills.some((s) => s.id === skillId);
     }
-
     addSkill(skill: Skill): void {
         if (!this.userId || this.addingSkillId != null) {
             return;
         }
         this.addingSkillId = skill.id;
-        this._profileService.addSkill(this.userId, { skillId: skill.id }).subscribe({
-            next: () => {
-                this.mySkills = [...this.mySkills, skill].sort((a, b) => a.name.localeCompare(b.name));
-                this.addingSkillId = null;
-            },
-            error: () => {
-                this.addingSkillId = null;
-            },
-        });
+        this._profileService
+            .addSkill(this.userId, { skillId: skill.id })
+            .subscribe({
+                next: () => {
+                    this.mySkills = [...this.mySkills, skill].sort((a, b) =>
+                        a.name.localeCompare(b.name)
+                    );
+                    this.addingSkillId = null;
+                },
+                error: () => {
+                    this.addingSkillId = null;
+                },
+            });
     }
-
     removeSkill(skill: Skill): void {
         if (!this.userId || this.removingSkillId != null) {
             return;
@@ -123,11 +117,9 @@ export class SkillsComponent implements OnInit {
             },
         });
     }
-
     removeFromMySkills(skill: Skill): void {
         this.removeSkill(skill);
     }
-
     openCreateSkill(): void {
         const ref = this._dialog.open(CreateSkillDialogComponent, {
             width: '400px',

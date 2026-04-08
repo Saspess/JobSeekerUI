@@ -1,11 +1,9 @@
-<!-- Button -->
 <button mat-icon-button [matMenuTriggerFor]="languages">
     <ng-container
         *ngTemplateOutlet="flagImage; context: { $implicit: activeLang }"
     ></ng-container>
 </button>
 
-<!-- Language menu -->
 <mat-menu [xPosition]="'before'" #languages="matMenu">
     @for (lang of availableLangs; track trackByFn($index, lang)) {
         <button mat-menu-item (click)="setActiveLang(lang.id)">
@@ -22,7 +20,6 @@
     }
 </mat-menu>
 
-<!-- Flag image template -->
 <ng-template let-lang #flagImage>
     <span class="relative w-6 overflow-hidden rounded-sm shadow">
         <span

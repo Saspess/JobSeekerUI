@@ -7,18 +7,20 @@ import {
     Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import {
+    MAT_DIALOG_DATA,
+    MatDialogModule,
+    MatDialogRef,
+} from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { EmployerCompaniesService } from '../employer-companies.service';
 import { Company, CreateCompanyRequest } from '../companies.types';
-
+import { EmployerCompaniesService } from '../employer-companies.service';
 export interface CreateCompanyDialogData {
     userId: string;
 }
-
 @Component({
     selector: 'app-employer-create-company-dialog',
     standalone: true,
@@ -38,12 +40,12 @@ export class CreateCompanyDialogComponent {
     form: FormGroup;
     isLoading = false;
     serverError: string | null = null;
-
     constructor(
         private _fb: FormBuilder,
         private _companiesService: EmployerCompaniesService,
         public dialogRef: MatDialogRef<CreateCompanyDialogComponent>,
-        @Inject(MAT_DIALOG_DATA) public data: CreateCompanyDialogData
+        @Inject(MAT_DIALOG_DATA)
+        public data: CreateCompanyDialogData
     ) {
         this.form = this._fb.group({
             name: ['', [Validators.required, Validators.maxLength(200)]],
@@ -51,11 +53,9 @@ export class CreateCompanyDialogComponent {
             website: ['', [Validators.maxLength(500)]],
         });
     }
-
     onClose(): void {
         this.dialogRef.close();
     }
-
     onSubmit(): void {
         this.serverError = null;
         if (this.form.invalid) {
@@ -69,18 +69,23 @@ export class CreateCompanyDialogComponent {
             description: value.description?.trim() || null,
             website: value.website?.trim() || null,
         };
-        this._companiesService.createCompany(this.data.userId, model).subscribe({
-            next: (company: Company) => {
-                this.isLoading = false;
-                this.dialogRef.close(company);
-            },
-            error: (err) => {
-                this.isLoading = false;
-                this.serverError = err.error?.detail ?? err.error?.message ?? err.message ?? 'Create failed.';
-            },
-        });
+        this._companiesService
+            .createCompany(this.data.userId, model)
+            .subscribe({
+                next: (company: Company) => {
+                    this.isLoading = false;
+                    this.dialogRef.close(company);
+                },
+                error: (err) => {
+                    this.isLoading = false;
+                    this.serverError =
+                        err.error?.detail ??
+                        err.error?.message ??
+                        err.message ??
+                        'Create failed.';
+                },
+            });
     }
-
     getError(field: string): string | null {
         const c = this.form.get(field);
         if (!c?.touched || !c.errors) {

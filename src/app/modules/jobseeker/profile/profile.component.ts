@@ -5,11 +5,19 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AuthService } from 'app/core/auth/auth.service';
 import { AuthUtils } from 'app/core/auth/auth.utils';
-import { JobSeekerProfile, UpdateUserGeneralInfo } from './jobseeker-profile.types';
+import {
+    EditAboutDialogComponent,
+    EditAboutDialogData,
+} from './edit-about-dialog/edit-about-dialog.component';
+import {
+    EditGeneralInfoDialogComponent,
+    EditGeneralInfoDialogData,
+} from './edit-general-info-dialog/edit-general-info-dialog.component';
 import { JobSeekerProfileService } from './jobseeker-profile.service';
-import { EditAboutDialogComponent, EditAboutDialogData } from './edit-about-dialog/edit-about-dialog.component';
-import { EditGeneralInfoDialogComponent, EditGeneralInfoDialogData } from './edit-general-info-dialog/edit-general-info-dialog.component';
-
+import {
+    JobSeekerProfile,
+    UpdateUserGeneralInfo,
+} from './jobseeker-profile.types';
 @Component({
     selector: 'app-jobseeker-profile',
     standalone: true,
@@ -20,17 +28,14 @@ import { EditGeneralInfoDialogComponent, EditGeneralInfoDialogData } from './edi
 export class JobseekerProfileComponent implements OnInit {
     profile: JobSeekerProfile | null = null;
     loading = true;
-
     constructor(
         private _authService: AuthService,
         private _profileService: JobSeekerProfileService,
         private _dialog: MatDialog
     ) {}
-
     ngOnInit(): void {
         this.loadProfile();
     }
-
     openEditGeneralInfo(): void {
         const userId = this._authService.user?.id;
         if (!userId || !this.profile) {
@@ -47,13 +52,19 @@ export class JobseekerProfileComponent implements OnInit {
             data,
             width: '400px',
         });
-        ref.afterClosed().subscribe((result: UpdateUserGeneralInfo | undefined) => {
-            if (result && this.profile) {
-                this.profile = { ...this.profile, firstName: result.firstName, lastName: result.lastName, phone: result.phone ?? null };
+        ref.afterClosed().subscribe(
+            (result: UpdateUserGeneralInfo | undefined) => {
+                if (result && this.profile) {
+                    this.profile = {
+                        ...this.profile,
+                        firstName: result.firstName,
+                        lastName: result.lastName,
+                        phone: result.phone ?? null,
+                    };
+                }
             }
-        });
+        );
     }
-
     openEditAbout(): void {
         const userId = this._authService.user?.id;
         if (!userId || !this.profile) {
@@ -73,13 +84,17 @@ export class JobseekerProfileComponent implements OnInit {
             }
         });
     }
-
     private loadProfile(): void {
         let userId = this._authService.user?.id;
         if (!userId && this._authService.accessToken) {
-            userId = AuthUtils.getUserIdFromToken(this._authService.accessToken) ?? undefined;
+            userId =
+                AuthUtils.getUserIdFromToken(this._authService.accessToken) ??
+                undefined;
             if (userId && this._authService.user) {
-                this._authService.user = { ...this._authService.user, id: userId };
+                this._authService.user = {
+                    ...this._authService.user,
+                    id: userId,
+                };
             }
         }
         if (!userId) {

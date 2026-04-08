@@ -1,4 +1,4 @@
-<h2 mat-dialog-title class="relative flex justify-center items-center p-4">
+<h2 mat-dialog-title class="relative flex items-center justify-center p-4">
     Edit about
     <button
         mat-icon-button
@@ -11,15 +11,28 @@
     </button>
 </h2>
 <mat-dialog-content class="mat-typography">
-    <form [formGroup]="form" [class.pointer-events-none]="isLoading" [class.opacity-50]="isLoading">
+    <form
+        [formGroup]="form"
+        [class.pointer-events-none]="isLoading"
+        [class.opacity-50]="isLoading"
+    >
         <mat-form-field class="w-full">
             <mat-label>About</mat-label>
-            <textarea matInput formControlName="about" placeholder="About" rows="6"></textarea>
-            <mat-hint align="end">{{ form.get('about')?.value?.length ?? 0 }}/5000</mat-hint>
-            <mat-error *ngIf="getError('about')">{{ getError('about') }}</mat-error>
+            <textarea
+                matInput
+                formControlName="about"
+                placeholder="About"
+                rows="6"
+            ></textarea>
+            <mat-hint align="end"
+                >{{ form.get('about')?.value?.length ?? 0 }}/5000</mat-hint
+            >
+            <mat-error *ngIf="getError('about')">{{
+                getError('about')
+            }}</mat-error>
         </mat-form-field>
         @if (serverError) {
-            <div class="text-warn text-sm mb-2">{{ serverError }}</div>
+            <div class="mb-2 text-sm text-warn">{{ serverError }}</div>
         }
     </form>
 </mat-dialog-content>

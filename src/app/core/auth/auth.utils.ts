@@ -29,7 +29,10 @@ export class AuthUtils {
             if (sub != null) {
                 return String(sub);
             }
-            const nameId = payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+            const nameId =
+                payload[
+                    'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'
+                ];
             if (nameId != null) {
                 return String(nameId);
             }

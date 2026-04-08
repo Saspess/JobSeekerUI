@@ -16,9 +16,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { EducationInstitution } from './education.types';
 import { EducationService } from './education.service';
-
+import { EducationInstitution } from './education.types';
 @Component({
     selector: 'app-create-education-dialog',
     standalone: true,
@@ -38,22 +37,20 @@ export class CreateEducationDialogComponent {
     form: FormGroup;
     isLoading = false;
     serverError: string | null = null;
-
     constructor(
         private _fb: FormBuilder,
         private _educationService: EducationService,
         public dialogRef: MatDialogRef<CreateEducationDialogComponent>,
-        @Inject(MAT_DIALOG_DATA) public data: object
+        @Inject(MAT_DIALOG_DATA)
+        public data: object
     ) {
         this.form = this._fb.group({
             name: ['', [Validators.required, Validators.maxLength(300)]],
         });
     }
-
     onClose(): void {
         this.dialogRef.close();
     }
-
     onSubmit(): void {
         this.serverError = null;
         if (this.form.invalid) {
@@ -69,11 +66,14 @@ export class CreateEducationDialogComponent {
             },
             error: (err) => {
                 this.isLoading = false;
-                this.serverError = err.error?.detail ?? err.error?.message ?? err.message ?? 'Create failed.';
+                this.serverError =
+                    err.error?.detail ??
+                    err.error?.message ??
+                    err.message ??
+                    'Create failed.';
             },
         });
     }
-
     getError(field: string): string | null {
         const c = this.form.get(field);
         if (!c?.touched || !c.errors) {

@@ -1,0 +1,161 @@
+<h2 mat-dialog-title class="relative flex items-center justify-center p-4">
+    {{ isEditMode ? 'Edit vacancy' : 'Create vacancy' }}
+    <button
+        mat-icon-button
+        class="absolute right-2 top-2"
+        (click)="isLoading ? $event.stopPropagation() : onClose()"
+        aria-label="Close dialog"
+        [disabled]="isLoading"
+    >
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+<mat-dialog-content class="mat-typography">
+    <form
+        [formGroup]="form"
+        [class.pointer-events-none]="isLoading"
+        [class.opacity-50]="isLoading"
+    >
+        <mat-form-field class="w-full">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" placeholder="Job title" />
+            <mat-error *ngIf="getError('title')">{{
+                getError('title')
+            }}</mat-error>
+        </mat-form-field>
+        <mat-form-field class="w-full">
+            <mat-label>Description</mat-label>
+            <textarea
+                matInput
+                formControlName="description"
+                placeholder="Job description"
+                rows="5"
+            ></textarea>
+            <mat-error *ngIf="getError('description')">{{
+                getError('description')
+            }}</mat-error>
+        </mat-form-field>
+        <mat-form-field class="w-full">
+            <mat-label>Vacancy type</mat-label>
+            <mat-select formControlName="vacancyTypeId">
+                <mat-option
+                    *ngFor="let type of data.vacancyTypes"
+                    [value]="type.id"
+                >
+                    {{ type.name }}
+                </mat-option>
+            </mat-select>
+            <mat-error *ngIf="getError('vacancyTypeId')">{{
+                getError('vacancyTypeId')
+            }}</mat-error>
+        </mat-form-field>
+
+        <div class="mb-4">
+            <div class="text-secondary mb-2 text-sm font-medium">
+                Required skills
+            </div>
+
+            @if (selectedSkills.length > 0) {
+                <mat-chip-set class="mb-3 flex flex-wrap gap-1">
+                    @for (skill of selectedSkills; track skill.id) {
+                        <mat-chip class="!bg-primary-100 !text-primary-800">
+                            {{ skill.name }}
+                            <button
+                                matChipRemove
+                                (click)="removeSkill(skill.id)"
+                                aria-label="Remove skill"
+                            >
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                        </mat-chip>
+                    }
+                </mat-chip-set>
+            }
+
+            <mat-form-field class="w-full">
+                <mat-label>Search and add skills</mat-label>
+                <mat-icon matPrefix class="text-secondary mr-1"
+                    >search</mat-icon
+                >
+                <input
+                    matInput
+                    [value]="skillSearch"
+                    (input)="onSkillSearchChange($any($event.target).value)"
+                    placeholder="e.g. TypeScript, Docker..."
+                />
+                @if (isLoadingSkills) {
+                    <mat-spinner
+                        matSuffix
+                        diameter="18"
+                        class="mr-2"
+                    ></mat-spinner>
+                }
+            </mat-form-field>
+
+            @if (skillResults.length > 0) {
+                <div
+                    class="-mt-3 mb-3 max-h-40 overflow-y-auto rounded-md border border-gray-200 shadow-sm"
+                >
+                    @for (skill of skillResults; track skill.id) {
+                        <button
+                            type="button"
+                            class="w-full cursor-pointer border-b border-gray-100 px-4 py-2 text-left text-sm last:border-0 hover:bg-gray-50 active:bg-gray-100"
+                            (click)="addSkill(skill)"
+                        >
+                            {{ skill.name }}
+                        </button>
+                    }
+                </div>
+            }
+
+            @if (
+                skillSearch.trim() &&
+                !isLoadingSkills &&
+                skillResults.length === 0
+            ) {
+                <div class="-mt-3 mb-3 flex items-center gap-2 px-1">
+                    <span class="text-secondary text-sm"
+                        >No results for "{{ skillSearch.trim() }}".</span
+                    >
+                    <button
+                        mat-stroked-button
+                        type="button"
+                        class="!h-7 !px-3 !py-0 !text-xs !leading-7"
+                        [disabled]="isCreatingSkill"
+                        (click)="createAndAddSkill()"
+                    >
+                        @if (isCreatingSkill) {
+                            <mat-spinner
+                                diameter="14"
+                                class="inline-block"
+                            ></mat-spinner>
+                        } @else {
+                            <mat-icon class="mr-1 !h-4 !w-4 !text-base"
+                                >add</mat-icon
+                            >
+                        }
+                        Add "{{ skillSearch.trim() }}"
+                    </button>
+                </div>
+            }
+        </div>
+
+        @if (serverError) {
+            <div class="mb-2 text-sm text-warn">{{ serverError }}</div>
+        }
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close [disabled]="isLoading">
+        <mat-icon>cancel</mat-icon> Cancel
+    </button>
+    <button
+        mat-raised-button
+        color="primary"
+        (click)="onSubmit()"
+        [disabled]="isLoading || !form.valid"
+    >
+        <span *ngIf="!isLoading">{{ isEditMode ? 'Save' : 'Create' }}</span>
+        <mat-spinner *ngIf="isLoading" diameter="24"></mat-spinner>
+    </button>
+</mat-dialog-actions>

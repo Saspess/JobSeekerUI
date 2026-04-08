@@ -6,11 +6,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AuthService } from 'app/core/auth/auth.service';
 import { AuthUtils } from 'app/core/auth/auth.utils';
-import { Company } from './companies.types';
-import { EmployerCompaniesService } from './employer-companies.service';
-import { CreateCompanyDialogComponent } from './create-company-dialog/create-company-dialog.component';
 import { EditCompanyDialogComponent } from 'app/modules/employer/companies/edit-company-dialog/edit-company-dialog.component';
-
+import { Company } from './companies.types';
+import { CreateCompanyDialogComponent } from './create-company-dialog/create-company-dialog.component';
+import { EmployerCompaniesService } from './employer-companies.service';
 @Component({
     selector: 'app-employer-companies-page',
     standalone: true,
@@ -26,17 +25,17 @@ export class EmployerCompaniesPageComponent implements OnInit {
     userId: string | undefined;
     currentCompany: Company | null = null;
     loading = true;
-
     constructor(
         private _authService: AuthService,
         private _companiesService: EmployerCompaniesService,
         private _dialog: MatDialog
     ) {}
-
     ngOnInit(): void {
         let id = this._authService.user?.id;
         if (!id && this._authService.accessToken) {
-            id = AuthUtils.getUserIdFromToken(this._authService.accessToken) ?? undefined;
+            id =
+                AuthUtils.getUserIdFromToken(this._authService.accessToken) ??
+                undefined;
             if (id && this._authService.user) {
                 this._authService.user = { ...this._authService.user, id };
             }
@@ -48,7 +47,6 @@ export class EmployerCompaniesPageComponent implements OnInit {
             this.loading = false;
         }
     }
-
     loadCurrentCompany(): void {
         if (!this.userId) {
             return;
@@ -64,7 +62,6 @@ export class EmployerCompaniesPageComponent implements OnInit {
             },
         });
     }
-
     openCreateCompany(): void {
         if (!this.userId) {
             return;
@@ -79,7 +76,6 @@ export class EmployerCompaniesPageComponent implements OnInit {
             }
         });
     }
-
     openEditCompany(): void {
         if (!this.userId || !this.currentCompany) {
             return;

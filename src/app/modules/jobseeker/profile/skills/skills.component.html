@@ -1,5 +1,7 @@
 <div class="flex flex-col gap-8">
-    <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+    <div
+        class="bg-card flex w-full flex-col gap-4 rounded-2xl p-6 shadow sm:p-8"
+    >
         <span class="text-lg font-medium">My Skills</span>
         @if (loadingMy) {
             <div class="flex justify-center p-4">
@@ -10,7 +12,7 @@
             <div class="flex flex-wrap gap-2">
                 @for (skill of mySkills; track skill.id) {
                     <div
-                        class="inline-flex items-center gap-1 rounded-full border border-default bg-default/5 px-3 py-1.5 text-sm"
+                        class="border-default bg-default/5 inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm"
                     >
                         <span>{{ skill.name }}</span>
                         <button
@@ -19,12 +21,14 @@
                             (click)="removeFromMySkills(skill)"
                             [disabled]="removingSkillId === skill.id"
                             aria-label="Remove skill"
-                            class="!w-8 !h-8 !min-h-0 !min-w-0"
+                            class="!h-8 !min-h-0 !w-8 !min-w-0"
                         >
                             @if (removingSkillId === skill.id) {
                                 <mat-spinner diameter="20"></mat-spinner>
                             } @else {
-                                <mat-icon [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                                <mat-icon
+                                    [svgIcon]="'heroicons_outline:trash'"
+                                ></mat-icon>
                             }
                         </button>
                     </div>
@@ -36,14 +40,30 @@
         }
     </div>
 
-    <div class="w-full bg-card rounded-2xl shadow p-6 sm:p-8 flex flex-col gap-4">
+    <div
+        class="bg-card flex w-full flex-col gap-4 rounded-2xl p-6 shadow sm:p-8"
+    >
         <span class="text-lg font-medium">All Skills</span>
         <div class="flex flex-wrap items-end gap-2">
-            <mat-form-field class="flex-1 min-w-[200px]" subscriptSizing="dynamic">
+            <mat-form-field
+                class="min-w-[200px] flex-1"
+                subscriptSizing="dynamic"
+            >
                 <mat-label>Search</mat-label>
-                <input matInput [(ngModel)]="searchQuery" (ngModelChange)="onSearchInput()" placeholder="Search skills" />
+                <input
+                    matInput
+                    [(ngModel)]="searchQuery"
+                    (ngModelChange)="onSearchInput()"
+                    placeholder="Search skills"
+                />
             </mat-form-field>
-            <button mat-raised-button color="primary" type="button" (click)="openCreateSkill()" class="mb-1">
+            <button
+                mat-raised-button
+                color="primary"
+                type="button"
+                (click)="openCreateSkill()"
+                class="mb-1"
+            >
                 Create Skill
             </button>
         </div>
@@ -56,7 +76,7 @@
             <div class="flex flex-wrap gap-2">
                 @for (skill of allSkills; track skill.id) {
                     <div
-                        class="inline-flex items-center gap-1 rounded-full border border-default bg-default/5 px-3 py-1.5 text-sm"
+                        class="border-default bg-default/5 inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm"
                     >
                         <span>{{ skill.name }}</span>
                         @if (hasSkill(skill.id)) {
@@ -66,12 +86,14 @@
                                 (click)="removeSkill(skill)"
                                 [disabled]="removingSkillId === skill.id"
                                 aria-label="Remove from my skills"
-                                class="!w-8 !h-8 !min-h-0 !min-w-0"
+                                class="!h-8 !min-h-0 !w-8 !min-w-0"
                             >
                                 @if (removingSkillId === skill.id) {
                                     <mat-spinner diameter="20"></mat-spinner>
                                 } @else {
-                                    <mat-icon [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                                    <mat-icon
+                                        [svgIcon]="'heroicons_outline:trash'"
+                                    ></mat-icon>
                                 }
                             </button>
                         } @else {
@@ -81,7 +103,7 @@
                                 (click)="addSkill(skill)"
                                 [disabled]="addingSkillId === skill.id"
                                 aria-label="Add to my skills"
-                                class="!w-8 !h-8 !min-h-0 !min-w-0"
+                                class="!h-8 !min-h-0 !w-8 !min-w-0"
                             >
                                 @if (addingSkillId === skill.id) {
                                     <mat-spinner diameter="20"></mat-spinner>

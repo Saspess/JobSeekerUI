@@ -16,14 +16,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { EmployerCompaniesService } from '../employer-companies.service';
 import { Company, CreateCompanyRequest } from '../companies.types';
-
+import { EmployerCompaniesService } from '../employer-companies.service';
 export interface EditCompanyDialogData {
     userId: string;
     company: Company;
 }
-
 @Component({
     selector: 'app-employer-edit-company-dialog',
     standalone: true,
@@ -43,12 +41,12 @@ export class EditCompanyDialogComponent implements OnInit {
     form: FormGroup;
     isLoading = false;
     serverError: string | null = null;
-
     constructor(
         private _fb: FormBuilder,
         private _companiesService: EmployerCompaniesService,
         public dialogRef: MatDialogRef<EditCompanyDialogComponent>,
-        @Inject(MAT_DIALOG_DATA) public data: EditCompanyDialogData
+        @Inject(MAT_DIALOG_DATA)
+        public data: EditCompanyDialogData
     ) {
         this.form = this._fb.group({
             name: ['', [Validators.required, Validators.maxLength(200)]],
@@ -56,7 +54,6 @@ export class EditCompanyDialogComponent implements OnInit {
             website: ['', [Validators.maxLength(500)]],
         });
     }
-
     ngOnInit(): void {
         this.form.patchValue({
             name: this.data.company.name ?? '',
@@ -64,11 +61,9 @@ export class EditCompanyDialogComponent implements OnInit {
             website: this.data.company.website ?? '',
         });
     }
-
     onClose(): void {
         this.dialogRef.close();
     }
-
     onSubmit(): void {
         this.serverError = null;
         if (this.form.invalid) {
@@ -82,18 +77,23 @@ export class EditCompanyDialogComponent implements OnInit {
             description: value.description?.trim() || null,
             website: value.website?.trim() || null,
         };
-        this._companiesService.updateCompany(this.data.userId, model).subscribe({
-            next: () => {
-                this.isLoading = false;
-                this.dialogRef.close(model);
-            },
-            error: (err) => {
-                this.isLoading = false;
-                this.serverError = err.error?.detail ?? err.error?.message ?? err.message ?? 'Update failed.';
-            },
-        });
+        this._companiesService
+            .updateCompany(this.data.userId, model)
+            .subscribe({
+                next: () => {
+                    this.isLoading = false;
+                    this.dialogRef.close(model);
+                },
+                error: (err) => {
+                    this.isLoading = false;
+                    this.serverError =
+                        err.error?.detail ??
+                        err.error?.message ??
+                        err.message ??
+                        'Update failed.';
+                },
+            });
     }
-
     getError(field: string): string | null {
         const c = this.form.get(field);
         if (!c?.touched || !c.errors) {

@@ -1,14 +1,11 @@
-<!-- Shortcuts toggle -->
 <button mat-icon-button (click)="openPanel()" #shortcutsOrigin>
     <mat-icon [svgIcon]="'heroicons_outline:squares-plus'"></mat-icon>
 </button>
 
-<!-- Shortcuts panel -->
 <ng-template #shortcutsPanel>
     <div
         class="fixed inset-0 flex flex-col overflow-hidden shadow-lg sm:static sm:inset-auto sm:w-90 sm:min-w-90 sm:rounded-2xl"
     >
-        <!-- Header -->
         <div
             class="flex shrink-0 items-center bg-primary py-4 pl-6 pr-4 text-on-primary"
         >
@@ -34,9 +31,7 @@
                 }
             </div>
             <div class="ml-auto">
-                <!-- View mode -->
                 @if (mode === 'view') {
-                    <!-- Enter 'modify' mode -->
                     <button
                         mat-icon-button
                         (click)="changeMode('modify')"
@@ -47,7 +42,7 @@
                             [svgIcon]="'heroicons_solid:pencil-square'"
                         ></mat-icon>
                     </button>
-                    <!-- Enter 'add' mode -->
+
                     <button
                         mat-icon-button
                         (click)="newShortcut()"
@@ -60,9 +55,7 @@
                     </button>
                 }
 
-                <!-- Modify mode -->
                 @if (mode === 'modify') {
-                    <!-- Enter 'view' mode -->
                     <button
                         mat-icon-button
                         (click)="changeMode('view')"
@@ -75,9 +68,7 @@
                     </button>
                 }
 
-                <!-- Add mode -->
                 @if (mode === 'add') {
-                    <!-- Enter 'view' mode -->
                     <button
                         mat-icon-button
                         (click)="changeMode('view')"
@@ -90,9 +81,7 @@
                     </button>
                 }
 
-                <!-- Edit mode -->
                 @if (mode === 'edit') {
-                    <!-- Enter 'modify' mode -->
                     <button
                         mat-icon-button
                         (click)="changeMode('modify')"
@@ -109,11 +98,8 @@
         <div
             class="bg-card relative -mb-px flex flex-auto flex-col overflow-y-auto sm:max-h-120"
         >
-            <!-- View mode -->
             @if (mode === 'view' || mode === 'modify') {
-                <!-- Shortcuts -->
                 <div class="grid grid-flow-row grid-cols-2">
-                    <!-- Shortcut -->
                     @for (
                         shortcut of shortcuts;
                         track trackByFn($index, shortcut)
@@ -127,7 +113,7 @@
                                     (click)="editShortcut(shortcut)"
                                 ></div>
                             }
-                            <!-- Normal links -->
+
                             @if (!shortcut.useRouter) {
                                 <a
                                     class="flex h-full w-full flex-col items-center justify-center py-6 no-underline"
@@ -142,7 +128,7 @@
                                     ></ng-container>
                                 </a>
                             }
-                            <!-- Router links -->
+
                             @if (shortcut.useRouter) {
                                 <a
                                     class="flex h-full w-full flex-col items-center justify-center py-6 no-underline"
@@ -157,7 +143,7 @@
                                     ></ng-container>
                                 </a>
                             }
-                            <!-- Link content template -->
+
                             <ng-template #linkContent>
                                 <div
                                     class="relative mb-3 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700"
@@ -188,7 +174,6 @@
                     }
                 </div>
 
-                <!-- No shortcuts -->
                 @if (!shortcuts || !shortcuts.length) {
                     <div
                         class="flex flex-auto flex-col items-center justify-center px-8 py-12 sm:justify-start"
@@ -213,7 +198,6 @@
                 }
             }
 
-            <!-- Add/Edit mode -->
             @if (mode === 'add' || mode === 'edit') {
                 <form class="p-6" [formGroup]="shortcutForm">
                     <mat-form-field class="w-full">
@@ -238,7 +222,7 @@
                     >
                         Use router for the link
                     </mat-slide-toggle>
-                    <!-- Actions -->
+
                     <div class="mt-4 flex items-center justify-end">
                         @if (mode === 'edit') {
                             <button

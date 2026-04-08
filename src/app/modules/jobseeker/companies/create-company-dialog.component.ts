@@ -16,9 +16,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { Company } from './companies.types';
 import { CompaniesService } from './companies.service';
-
+import { Company } from './companies.types';
 @Component({
     selector: 'app-create-company-dialog',
     standalone: true,
@@ -38,12 +37,12 @@ export class CreateCompanyDialogComponent {
     form: FormGroup;
     isLoading = false;
     serverError: string | null = null;
-
     constructor(
         private _fb: FormBuilder,
         private _companiesService: CompaniesService,
         public dialogRef: MatDialogRef<CreateCompanyDialogComponent>,
-        @Inject(MAT_DIALOG_DATA) public data: object
+        @Inject(MAT_DIALOG_DATA)
+        public data: object
     ) {
         this.form = this._fb.group({
             name: ['', [Validators.required, Validators.maxLength(200)]],
@@ -51,11 +50,9 @@ export class CreateCompanyDialogComponent {
             website: ['', [Validators.maxLength(500)]],
         });
     }
-
     onClose(): void {
         this.dialogRef.close();
     }
-
     onSubmit(): void {
         this.serverError = null;
         if (this.form.invalid) {
@@ -76,11 +73,14 @@ export class CreateCompanyDialogComponent {
             },
             error: (err) => {
                 this.isLoading = false;
-                this.serverError = err.error?.detail ?? err.error?.message ?? err.message ?? 'Create failed.';
+                this.serverError =
+                    err.error?.detail ??
+                    err.error?.message ??
+                    err.message ??
+                    'Create failed.';
             },
         });
     }
-
     getError(field: string): string | null {
         const c = this.form.get(field);
         if (!c?.touched || !c.errors) {

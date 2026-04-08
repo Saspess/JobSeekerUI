@@ -1,0 +1,159 @@
+<h2 mat-dialog-title class="relative flex items-center justify-center p-4">
+    {{ data.applicantFirstName }} {{ data.applicantLastName }}
+    <button
+        mat-icon-button
+        class="absolute right-2 top-2"
+        (click)="onClose()"
+        aria-label="Close"
+    >
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+
+<mat-dialog-content class="mat-typography min-w-[480px] max-w-[600px]">
+    @if (loading) {
+        <div class="flex justify-center p-10">
+            <mat-progress-spinner
+                [diameter]="40"
+                mode="indeterminate"
+            ></mat-progress-spinner>
+        </div>
+    }
+
+    @if (!loading && profile) {
+        <div class="flex flex-col gap-6 pb-4">
+            <div class="flex flex-col gap-1">
+                <p
+                    class="text-secondary text-xs font-semibold uppercase tracking-wider"
+                >
+                    Application for "{{ data.vacancyTitle }}"
+                </p>
+                <p
+                    class="rounded-lg border border-gray-100 bg-gray-50 p-3 text-sm leading-relaxed"
+                >
+                    {{ data.coverLetter }}
+                </p>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <div class="flex flex-col gap-1">
+                <p
+                    class="text-secondary mb-1 text-xs font-semibold uppercase tracking-wider"
+                >
+                    Contact
+                </p>
+                <div class="flex items-center gap-2 text-sm">
+                    <mat-icon class="text-secondary !text-base">email</mat-icon>
+                    {{ profile.email }}
+                </div>
+                @if (profile.phone) {
+                    <div class="flex items-center gap-2 text-sm">
+                        <mat-icon class="text-secondary !text-base"
+                            >phone</mat-icon
+                        >
+                        {{ profile.phone }}
+                    </div>
+                }
+            </div>
+
+            @if (profile.about) {
+                <div class="flex flex-col gap-1">
+                    <p
+                        class="text-secondary mb-1 text-xs font-semibold uppercase tracking-wider"
+                    >
+                        About
+                    </p>
+                    <p class="text-sm leading-relaxed">{{ profile.about }}</p>
+                </div>
+            }
+
+            @if (skills.length > 0) {
+                <div class="flex flex-col gap-2">
+                    <p
+                        class="text-secondary text-xs font-semibold uppercase tracking-wider"
+                    >
+                        Skills
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        @for (skill of skills; track skill.id) {
+                            <span
+                                class="rounded-full bg-primary-100 px-3 py-1 text-xs text-primary-800"
+                            >
+                                {{ skill.name }}
+                            </span>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (profile.workExperiences?.length > 0) {
+                <div class="flex flex-col gap-3">
+                    <p
+                        class="text-secondary text-xs font-semibold uppercase tracking-wider"
+                    >
+                        Work experience
+                    </p>
+                    @for (w of profile.workExperiences; track w.companyName) {
+                        <div class="flex flex-col gap-0.5">
+                            <span class="text-sm font-medium">{{
+                                w.positionTitle
+                            }}</span>
+                            <span class="text-secondary text-sm">{{
+                                w.companyName
+                            }}</span>
+                            <span class="text-secondary text-xs">
+                                {{ w.startDate | date: 'MMM yyyy' }} –
+                                {{
+                                    w.isCurrent
+                                        ? 'Present'
+                                        : (w.endDate | date: 'MMM yyyy')
+                                }}
+                            </span>
+                            @if (w.description) {
+                                <p class="text-secondary mt-1 text-xs">
+                                    {{ w.description }}
+                                </p>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (profile.educations?.length > 0) {
+                <div class="flex flex-col gap-3">
+                    <p
+                        class="text-secondary text-xs font-semibold uppercase tracking-wider"
+                    >
+                        Education
+                    </p>
+                    @for (e of profile.educations; track e.educationName) {
+                        <div class="flex flex-col gap-0.5">
+                            <span class="text-sm font-medium">{{
+                                e.educationName
+                            }}</span>
+                            @if (e.fieldOfStudy) {
+                                <span class="text-secondary text-sm">{{
+                                    e.fieldOfStudy
+                                }}</span>
+                            }
+                            <span class="text-secondary text-xs">
+                                {{ e.yearFrom }} –
+                                {{ e.isCurrent ? 'Present' : e.yearTo ?? '' }}
+                            </span>
+                            @if (e.description) {
+                                <p class="text-secondary mt-1 text-xs">
+                                    {{ e.description }}
+                                </p>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onClose()">Close</button>
+</mat-dialog-actions>

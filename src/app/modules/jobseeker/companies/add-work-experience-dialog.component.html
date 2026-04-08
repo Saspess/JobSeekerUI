@@ -1,0 +1,75 @@
+<h2 mat-dialog-title class="relative flex items-center justify-center p-4">
+    Add experience - {{ data.company.name }}
+    <button
+        mat-icon-button
+        class="absolute right-2 top-2"
+        (click)="onClose()"
+        [disabled]="isLoading"
+    >
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+<mat-dialog-content class="mat-typography">
+    <form
+        [formGroup]="form"
+        [class.pointer-events-none]="isLoading"
+        [class.opacity-50]="isLoading"
+    >
+        <mat-form-field class="w-full">
+            <mat-label>Position title</mat-label>
+            <input
+                matInput
+                formControlName="positionTitle"
+                placeholder="e.g. Software Engineer"
+            />
+            <mat-error *ngIf="getError('positionTitle')">{{
+                getError('positionTitle')
+            }}</mat-error>
+        </mat-form-field>
+        <div class="flex gap-4">
+            <mat-form-field class="flex-1">
+                <mat-label>Start date</mat-label>
+                <input matInput type="date" formControlName="startDate" />
+                <mat-error *ngIf="getError('startDate')">{{
+                    getError('startDate')
+                }}</mat-error>
+            </mat-form-field>
+            <mat-form-field class="flex-1">
+                <mat-label>End date</mat-label>
+                <input matInput type="date" formControlName="endDate" />
+            </mat-form-field>
+        </div>
+        <mat-checkbox formControlName="isCurrent" class="mb-4"
+            >Currently working here</mat-checkbox
+        >
+        <mat-form-field class="w-full">
+            <mat-label>Description</mat-label>
+            <textarea
+                matInput
+                formControlName="description"
+                rows="3"
+                placeholder="Optional"
+            ></textarea>
+            <mat-error *ngIf="getError('description')">{{
+                getError('description')
+            }}</mat-error>
+        </mat-form-field>
+        @if (serverError) {
+            <div class="mb-2 text-sm text-warn">{{ serverError }}</div>
+        }
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close [disabled]="isLoading">
+        <mat-icon>cancel</mat-icon> Cancel
+    </button>
+    <button
+        mat-raised-button
+        color="primary"
+        (click)="onSubmit()"
+        [disabled]="isLoading || !form.valid"
+    >
+        <span *ngIf="!isLoading">Add</span>
+        <mat-spinner *ngIf="isLoading" diameter="24"></mat-spinner>
+    </button>
+</mat-dialog-actions>

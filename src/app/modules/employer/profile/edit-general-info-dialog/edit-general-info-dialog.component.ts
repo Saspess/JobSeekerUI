@@ -18,7 +18,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { EmployerProfileService } from '../employer-profile.service';
 import { UpdateUserGeneralInfo } from '../employer-profile.types';
-
 export interface EditGeneralInfoDialogData {
     userId: string;
     firstName: string;
@@ -26,7 +25,6 @@ export interface EditGeneralInfoDialogData {
     email: string;
     phone?: string | null;
 }
-
 @Component({
     selector: 'app-employer-edit-general-info-dialog',
     standalone: true,
@@ -46,12 +44,12 @@ export class EditGeneralInfoDialogComponent implements OnInit {
     form: FormGroup;
     isLoading = false;
     serverError: string | null = null;
-
     constructor(
         private _fb: FormBuilder,
         private _profileService: EmployerProfileService,
         public dialogRef: MatDialogRef<EditGeneralInfoDialogComponent>,
-        @Inject(MAT_DIALOG_DATA) public data: EditGeneralInfoDialogData
+        @Inject(MAT_DIALOG_DATA)
+        public data: EditGeneralInfoDialogData
     ) {
         this.form = this._fb.group({
             firstName: ['', [Validators.required, Validators.maxLength(200)]],
@@ -59,7 +57,6 @@ export class EditGeneralInfoDialogComponent implements OnInit {
             phone: ['', [Validators.maxLength(50)]],
         });
     }
-
     ngOnInit(): void {
         this.form.patchValue({
             firstName: this.data.firstName ?? '',
@@ -67,11 +64,9 @@ export class EditGeneralInfoDialogComponent implements OnInit {
             phone: this.data.phone ?? '',
         });
     }
-
     onClose(): void {
         this.dialogRef.close();
     }
-
     onSubmit(): void {
         this.serverError = null;
         if (this.form.invalid) {
@@ -85,18 +80,23 @@ export class EditGeneralInfoDialogComponent implements OnInit {
             lastName: value.lastName?.trim() ?? '',
             phone: value.phone?.trim() || null,
         };
-        this._profileService.updateGeneralInfo(this.data.userId, model).subscribe({
-            next: () => {
-                this.isLoading = false;
-                this.dialogRef.close(model);
-            },
-            error: (err) => {
-                this.isLoading = false;
-                this.serverError = err.error?.detail ?? err.error?.message ?? err.message ?? 'Update failed.';
-            },
-        });
+        this._profileService
+            .updateGeneralInfo(this.data.userId, model)
+            .subscribe({
+                next: () => {
+                    this.isLoading = false;
+                    this.dialogRef.close(model);
+                },
+                error: (err) => {
+                    this.isLoading = false;
+                    this.serverError =
+                        err.error?.detail ??
+                        err.error?.message ??
+                        err.message ??
+                        'Update failed.';
+                },
+            });
     }
-
     getError(field: string): string | null {
         const c = this.form.get(field);
         if (!c?.touched || !c.errors) {

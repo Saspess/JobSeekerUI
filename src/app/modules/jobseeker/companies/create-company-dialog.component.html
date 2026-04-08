@@ -1,4 +1,4 @@
-<h2 mat-dialog-title class="relative flex justify-center items-center p-4">
+<h2 mat-dialog-title class="relative flex items-center justify-center p-4">
     Create Company
     <button
         mat-icon-button
@@ -11,24 +11,43 @@
     </button>
 </h2>
 <mat-dialog-content class="mat-typography">
-    <form [formGroup]="form" [class.pointer-events-none]="isLoading" [class.opacity-50]="isLoading">
+    <form
+        [formGroup]="form"
+        [class.pointer-events-none]="isLoading"
+        [class.opacity-50]="isLoading"
+    >
         <mat-form-field class="w-full">
             <mat-label>Name</mat-label>
             <input matInput formControlName="name" placeholder="Company name" />
-            <mat-error *ngIf="getError('name')">{{ getError('name') }}</mat-error>
+            <mat-error *ngIf="getError('name')">{{
+                getError('name')
+            }}</mat-error>
         </mat-form-field>
         <mat-form-field class="w-full">
             <mat-label>Description</mat-label>
-            <textarea matInput formControlName="description" placeholder="Description" rows="3"></textarea>
-            <mat-error *ngIf="getError('description')">{{ getError('description') }}</mat-error>
+            <textarea
+                matInput
+                formControlName="description"
+                placeholder="Description"
+                rows="3"
+            ></textarea>
+            <mat-error *ngIf="getError('description')">{{
+                getError('description')
+            }}</mat-error>
         </mat-form-field>
         <mat-form-field class="w-full">
             <mat-label>Website</mat-label>
-            <input matInput formControlName="website" placeholder="https://..." />
-            <mat-error *ngIf="getError('website')">{{ getError('website') }}</mat-error>
+            <input
+                matInput
+                formControlName="website"
+                placeholder="https://..."
+            />
+            <mat-error *ngIf="getError('website')">{{
+                getError('website')
+            }}</mat-error>
         </mat-form-field>
         @if (serverError) {
-            <div class="text-warn text-sm mb-2">{{ serverError }}</div>
+            <div class="mb-2 text-sm text-warn">{{ serverError }}</div>
         }
     </form>
 </mat-dialog-content>

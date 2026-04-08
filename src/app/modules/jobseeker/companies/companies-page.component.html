@@ -1,37 +1,174 @@
-<div class="w-full min-w-0 max-w-6xl mx-auto px-6 py-8 sm:px-8 md:px-10 lg:px-12">
+<div
+    class="mx-auto w-full min-w-0 max-w-6xl px-6 py-8 sm:px-8 md:px-10 lg:px-12"
+>
     <div class="flex flex-col gap-6">
-        <div class="text-3xl font-semibold">Companies</div>
-        <div class="flex flex-wrap items-end gap-2">
-            <mat-form-field class="flex-1 min-w-[200px]" subscriptSizing="dynamic">
-                <mat-label>Search</mat-label>
-                <input matInput [(ngModel)]="searchQuery" (ngModelChange)="onSearchInput()" placeholder="Search companies" />
-            </mat-form-field>
-            <button mat-raised-button color="primary" type="button" (click)="openCreateCompany()" class="mb-1">
-                Create Company
-            </button>
-        </div>
-        @if (loading) {
-            <div class="flex justify-center p-8">
-                <mat-spinner [diameter]="40" mode="indeterminate"></mat-spinner>
-            </div>
-        }
-        @if (!loading) {
+        <div class="text-3xl font-semibold">Work Experience</div>
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <div class="flex flex-col gap-4">
-                @for (company of companies; track company.id) {
-                    <div class="w-full bg-card rounded-2xl shadow p-6 flex flex-col gap-2">
-                        <div class="font-medium text-lg">{{ company.name }}</div>
-                        @if (company.description) {
-                            <div class="text-secondary">{{ company.description }}</div>
+                <span class="text-lg font-medium">My Work Experience</span>
+
+                @if (!userId) {
+                    <div class="text-secondary">
+                        Sign in to see your work experience.
+                    </div>
+                }
+                @if (userId && loadingMy) {
+                    <div class="flex justify-center p-6">
+                        <mat-spinner
+                            [diameter]="32"
+                            mode="indeterminate"
+                        ></mat-spinner>
+                    </div>
+                }
+                @if (userId && !loadingMy) {
+                    <div class="flex flex-col gap-4">
+                        @for (record of myRecords; track record.id) {
+                            <div
+                                class="bg-card flex w-full flex-col gap-2 rounded-2xl p-6 shadow"
+                            >
+                                <div class="text-lg font-medium">
+                                    {{ record.positionTitle }}
+                                </div>
+                                <div class="text-secondary">
+                                    {{ record.companyName }}
+                                </div>
+                                <div class="text-secondary text-sm">
+                                    {{ formatDates(record) }}
+                                </div>
+                                @if (record.description) {
+                                    <div class="text-secondary mt-1">
+                                        {{ record.description }}
+                                    </div>
+                                }
+                                <div class="mt-2 flex gap-2">
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        (click)="openEditRecord(record)"
+                                        aria-label="Edit"
+                                    >
+                                        <mat-icon
+                                            [svgIcon]="
+                                                'heroicons_outline:pencil-square'
+                                            "
+                                        ></mat-icon>
+                                    </button>
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        (click)="removeRecord(record)"
+                                        [disabled]="
+                                            removingRecordId === record.id
+                                        "
+                                        aria-label="Remove"
+                                    >
+                                        @if (removingRecordId === record.id) {
+                                            <mat-spinner
+                                                diameter="24"
+                                            ></mat-spinner>
+                                        } @else {
+                                            <mat-icon
+                                                [svgIcon]="
+                                                    'heroicons_outline:trash'
+                                                "
+                                            ></mat-icon>
+                                        }
+                                    </button>
+                                </div>
+                            </div>
                         }
-                        @if (company.website) {
-                            <a [href]="company.website" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">{{ company.website }}</a>
+                        @if (!myRecords.length) {
+                            <div class="text-secondary">
+                                No work experience added yet.
+                            </div>
                         }
                     </div>
                 }
-                @if (!companies.length) {
-                    <div class="text-secondary">No companies found.</div>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <span class="text-lg font-medium">All Companies</span>
+                <div class="flex flex-wrap items-end gap-2">
+                    <mat-form-field
+                        class="min-w-[160px] flex-1"
+                        subscriptSizing="dynamic"
+                    >
+                        <mat-label>Search</mat-label>
+                        <input
+                            matInput
+                            [(ngModel)]="searchQuery"
+                            (ngModelChange)="onSearchInput()"
+                            placeholder="Search"
+                        />
+                    </mat-form-field>
+                    <button
+                        mat-raised-button
+                        color="primary"
+                        type="button"
+                        (click)="openCreateCompany()"
+                        class="mb-1"
+                    >
+                        Create company
+                    </button>
+                </div>
+                @if (loadingCompanies) {
+                    <div class="flex justify-center p-6">
+                        <mat-spinner
+                            [diameter]="32"
+                            mode="indeterminate"
+                        ></mat-spinner>
+                    </div>
+                }
+                @if (!loadingCompanies) {
+                    <div class="flex flex-col gap-4">
+                        @for (company of companies; track company.id) {
+                            <div
+                                class="bg-card flex w-full flex-col gap-2 rounded-2xl p-6 shadow"
+                            >
+                                <div class="text-lg font-medium">
+                                    {{ company.name }}
+                                </div>
+                                @if (company.website) {
+                                    <div class="text-secondary text-sm">
+                                        {{ company.website }}
+                                    </div>
+                                }
+                                @if (company.description) {
+                                    <div
+                                        class="text-secondary line-clamp-2 text-sm"
+                                    >
+                                        {{ company.description }}
+                                    </div>
+                                }
+                                <div class="flex justify-end">
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        (click)="openAddRecord(company)"
+                                        [disabled]="
+                                            addingCompanyId === company.id
+                                        "
+                                        aria-label="Add work experience"
+                                    >
+                                        @if (addingCompanyId === company.id) {
+                                            <mat-spinner
+                                                diameter="24"
+                                            ></mat-spinner>
+                                        } @else {
+                                            <mat-icon>add</mat-icon>
+                                        }
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                        @if (!companies.length) {
+                            <div class="text-secondary">
+                                No companies found.
+                            </div>
+                        }
+                    </div>
                 }
             </div>
-        }
+        </div>
     </div>
 </div>

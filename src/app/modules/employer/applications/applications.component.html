@@ -1,0 +1,115 @@
+<div
+    class="mx-auto w-full min-w-0 max-w-6xl px-6 py-8 sm:px-8 md:px-10 lg:px-12"
+>
+    <div class="flex flex-col gap-8">
+        <div class="text-3xl font-semibold">Applications</div>
+
+        @if (loading) {
+            <div class="flex justify-center p-8">
+                <mat-progress-spinner
+                    [diameter]="40"
+                    [mode]="'indeterminate'"
+                ></mat-progress-spinner>
+            </div>
+        }
+
+        @if (!loading && applications.length === 0) {
+            <div class="text-secondary py-16 text-center">
+                No applications yet. Applications to your vacancies will appear
+                here.
+            </div>
+        }
+
+        @if (!loading && applications.length > 0) {
+            <div class="flex flex-col gap-4">
+                @for (application of applications; track application.id) {
+                    <div
+                        class="bg-card flex flex-col gap-4 rounded-2xl p-6 shadow"
+                    >
+                        <div
+                            class="flex flex-wrap items-start justify-between gap-4"
+                        >
+                            <div class="flex flex-col gap-1">
+                                <button
+                                    class="cursor-pointer text-left text-lg font-medium text-primary hover:underline"
+                                    (click)="openApplicantProfile(application)"
+                                >
+                                    {{ application.applicantFirstName }}
+                                    {{ application.applicantLastName }}
+                                </button>
+                                <span class="text-secondary text-xs">
+                                    Applied for:
+                                    <span class="font-medium">{{
+                                        application.vacancyTitle
+                                    }}</span>
+                                </span>
+                                <span class="text-secondary text-xs">
+                                    {{
+                                        application.createdAt
+                                            | date: 'mediumDate'
+                                    }}
+                                </span>
+                            </div>
+
+                            <div class="flex shrink-0 items-center gap-2">
+                                <span
+                                    class="rounded-full px-3 py-1 text-xs font-medium"
+                                    [ngClass]="statusClass(application.status)"
+                                >
+                                    {{ statusLabel(application.status) }}
+                                </span>
+
+                                @if (isPending(application)) {
+                                    <button
+                                        mat-stroked-button
+                                        [matMenuTriggerFor]="actionMenu"
+                                        [disabled]="
+                                            updatingIds.has(application.id)
+                                        "
+                                        aria-label="Choose action"
+                                    >
+                                        @if (updatingIds.has(application.id)) {
+                                            <mat-spinner
+                                                diameter="16"
+                                            ></mat-spinner>
+                                        } @else {
+                                            Decision
+                                            <mat-icon iconPositionEnd
+                                                >expand_more</mat-icon
+                                            >
+                                        }
+                                    </button>
+
+                                    <mat-menu #actionMenu="matMenu">
+                                        <button
+                                            mat-menu-item
+                                            (click)="invite(application)"
+                                        >
+                                            <mat-icon class="text-green-600"
+                                                >check_circle</mat-icon
+                                            >
+                                            <span>Invite</span>
+                                        </button>
+                                        <button
+                                            mat-menu-item
+                                            (click)="reject(application)"
+                                        >
+                                            <mat-icon class="text-red-500"
+                                                >cancel</mat-icon
+                                            >
+                                            <span>Reject</span>
+                                        </button>
+                                    </mat-menu>
+                                }
+                            </div>
+                        </div>
+
+                        <p class="text-secondary text-sm">
+                            {{ application.coverLetter }}
+                        </p>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,242 @@
+<div
+    class="mx-auto w-full min-w-0 max-w-6xl px-6 py-8 sm:px-8 md:px-10 lg:px-12"
+>
+    <div class="flex flex-col gap-6">
+        <div class="text-3xl font-semibold">Moderation</div>
+        <p class="text-secondary max-w-2xl">
+            Search users, vacancies, and skills. You cannot delete your own
+            account or other administrators.
+        </p>
+
+        <mat-tab-group
+            class="admin-moderation-tabs"
+            mat-stretch-tabs="false"
+            animationDuration="0ms"
+        >
+            <mat-tab label="Users">
+                <div class="flex flex-col gap-4 pt-6">
+                    <mat-form-field
+                        class="w-full max-w-md"
+                        subscriptSizing="dynamic"
+                    >
+                        <mat-label>Search</mat-label>
+                        <input
+                            matInput
+                            [(ngModel)]="userSearch"
+                            (ngModelChange)="onUserSearchInput()"
+                            placeholder="Email or name"
+                        />
+                        <mat-icon
+                            matPrefix
+                            class="icon-size-5"
+                            [svgIcon]="'heroicons_outline:magnifying-glass'"
+                        ></mat-icon>
+                    </mat-form-field>
+
+                    @if (loadingUsers) {
+                        <div class="flex justify-center p-8">
+                            <mat-spinner
+                                [diameter]="40"
+                                mode="indeterminate"
+                            ></mat-spinner>
+                        </div>
+                    }
+
+                    @if (!loadingUsers) {
+                        <div class="flex flex-col gap-2">
+                            @for (u of users; track u.id) {
+                                <div
+                                    class="border-default bg-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 shadow-sm"
+                                >
+                                    <div class="flex min-w-0 flex-col gap-0.5">
+                                        <span class="truncate font-medium">{{
+                                            u.email
+                                        }}</span>
+                                        <span class="text-secondary text-sm">
+                                            {{ u.firstName }} {{ u.lastName }} ·
+                                            {{ u.roleName }}
+                                        </span>
+                                    </div>
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        [disabled]="
+                                            !canDeleteUser(u) ||
+                                            deletingUserId === u.id
+                                        "
+                                        (click)="confirmDeleteUser(u)"
+                                        aria-label="Delete user"
+                                    >
+                                        @if (deletingUserId === u.id) {
+                                            <mat-spinner
+                                                diameter="24"
+                                            ></mat-spinner>
+                                        } @else {
+                                            <mat-icon
+                                                [svgIcon]="
+                                                    'heroicons_outline:trash'
+                                                "
+                                            ></mat-icon>
+                                        }
+                                    </button>
+                                </div>
+                            }
+                            @if (!users.length) {
+                                <span class="text-secondary"
+                                    >No users match this search.</span
+                                >
+                            }
+                        </div>
+                    }
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Vacancies">
+                <div class="flex flex-col gap-4 pt-6">
+                    <mat-form-field
+                        class="w-full max-w-md"
+                        subscriptSizing="dynamic"
+                    >
+                        <mat-label>Search</mat-label>
+                        <input
+                            matInput
+                            [(ngModel)]="vacancySearch"
+                            (ngModelChange)="onVacancySearchInput()"
+                            placeholder="Title, description, or company"
+                        />
+                        <mat-icon
+                            matPrefix
+                            class="icon-size-5"
+                            [svgIcon]="'heroicons_outline:magnifying-glass'"
+                        ></mat-icon>
+                    </mat-form-field>
+
+                    @if (loadingVacancies) {
+                        <div class="flex justify-center p-8">
+                            <mat-spinner
+                                [diameter]="40"
+                                mode="indeterminate"
+                            ></mat-spinner>
+                        </div>
+                    }
+
+                    @if (!loadingVacancies) {
+                        <div class="flex flex-col gap-2">
+                            @for (v of vacancies; track v.id) {
+                                <div
+                                    class="border-default bg-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 shadow-sm"
+                                >
+                                    <div class="flex min-w-0 flex-col gap-0.5">
+                                        <span class="truncate font-medium">{{
+                                            v.title
+                                        }}</span>
+                                        <span class="text-secondary text-sm">
+                                            {{ v.companyName }} ·
+                                            {{ v.vacancyTypeName }} ·
+                                            {{
+                                                v.createdAt | date: 'mediumDate'
+                                            }}
+                                        </span>
+                                    </div>
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        [disabled]="deletingVacancyId === v.id"
+                                        (click)="confirmDeleteVacancy(v)"
+                                        aria-label="Delete vacancy"
+                                    >
+                                        @if (deletingVacancyId === v.id) {
+                                            <mat-spinner
+                                                diameter="24"
+                                            ></mat-spinner>
+                                        } @else {
+                                            <mat-icon
+                                                [svgIcon]="
+                                                    'heroicons_outline:trash'
+                                                "
+                                            ></mat-icon>
+                                        }
+                                    </button>
+                                </div>
+                            }
+                            @if (!vacancies.length) {
+                                <span class="text-secondary"
+                                    >No vacancies match this search.</span
+                                >
+                            }
+                        </div>
+                    }
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Skills">
+                <div class="flex flex-col gap-4 pt-6">
+                    <mat-form-field
+                        class="w-full max-w-md"
+                        subscriptSizing="dynamic"
+                    >
+                        <mat-label>Search</mat-label>
+                        <input
+                            matInput
+                            [(ngModel)]="skillSearch"
+                            (ngModelChange)="onSkillSearchInput()"
+                            placeholder="Skill name"
+                        />
+                        <mat-icon
+                            matPrefix
+                            class="icon-size-5"
+                            [svgIcon]="'heroicons_outline:magnifying-glass'"
+                        ></mat-icon>
+                    </mat-form-field>
+
+                    @if (loadingSkills) {
+                        <div class="flex justify-center p-8">
+                            <mat-spinner
+                                [diameter]="40"
+                                mode="indeterminate"
+                            ></mat-spinner>
+                        </div>
+                    }
+
+                    @if (!loadingSkills) {
+                        <div class="flex flex-col gap-2">
+                            @for (s of skills; track s.id) {
+                                <div
+                                    class="border-default bg-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 shadow-sm"
+                                >
+                                    <span class="font-medium">{{
+                                        s.name
+                                    }}</span>
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        [disabled]="deletingSkillId === s.id"
+                                        (click)="confirmDeleteSkill(s)"
+                                        aria-label="Delete skill"
+                                    >
+                                        @if (deletingSkillId === s.id) {
+                                            <mat-spinner
+                                                diameter="24"
+                                            ></mat-spinner>
+                                        } @else {
+                                            <mat-icon
+                                                [svgIcon]="
+                                                    'heroicons_outline:trash'
+                                                "
+                                            ></mat-icon>
+                                        }
+                                    </button>
+                                </div>
+                            }
+                            @if (!skills.length) {
+                                <span class="text-secondary"
+                                    >No skills match this search.</span
+                                >
+                            }
+                        </div>
+                    }
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>

@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserService } from 'app/core/user/user.service';
 import { take } from 'rxjs';
-
 @Component({
     selector: 'app-signed-in-redirect',
     standalone: true,
@@ -13,11 +12,15 @@ export class SignedInRedirectComponent implements OnInit {
         private _userService: UserService,
         private _router: Router
     ) {}
-
     ngOnInit(): void {
         this._userService.user$.pipe(take(1)).subscribe((user) => {
             const role = user?.userRole ?? '';
-            const path = role === 'Admin' ? 'admin/profile' : role === 'Employer' ? 'employer/profile' : 'jobseeker/profile';
+            const path =
+                role === 'Admin'
+                    ? 'admin/profile'
+                    : role === 'Employer'
+                      ? 'employer/profile'
+                      : 'jobseeker/profile';
             this._router.navigateByUrl(path);
         });
     }
